@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customized Kurta Shop</title>
+
+    <!-- Google Cursive Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Pacifico', cursive;
+            background: linear-gradient(to right, #e1f0ff, #cfe8ff);
+            font-size: 18px;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+        body::before {
+            content: "Kurta Shop";
+            position: fixed;
+            top: 40%;
+            left: 20%;
+            font-size: 80px;
+            color: rgba(0, 0, 0, 0.05);
+            transform: rotate(-30deg);
+            z-index: 0;
+        }
+
+        header {
+            background-color: #1E90FF;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: white;
+            width: 250px;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background-color: #1E90FF;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #104E8B;
+        }
+
+        form {
+            background: white;
+            width: 400px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 18px;
+        }
+
+        button[type="submit"] {
+            background-color: #1E90FF;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #104E8B;
+        }
+
+        #response {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+
+        /* Phone number styling */
+        .contact-number {
+            text-align: center;
+            font-size: 20px;
+            color: #104E8B;
+            margin-top: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>🛍️ Customized Kurta Shop</header>
+<p class="contact-number">Contact: 9962788976</p>
+
+<h2>Place Your Kurta Order</h2>
+
+<form id="orderForm">
+    <label>Color:</label>
+    <input type="text" id="color" required>
+
+    <label>Size:</label>
+    <select id="size">
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+    </select>
+
+    <label>Quantity:</label>
+    <input type="number" id="quantity" required>
+
+    <label>Group Name:</label>
+    <input type="text" id="groupName" required>
+
+    <label>Customer Name:</label>
+    <input type="text" id="customerName" required>
+
+    <label>Address:</label>
+    <input type="text" id="address" required>
+
+    <button type="submit">Place Order</button>
+</form>
+
+<h3 id="response"></h3>
+
+<div class="container">
+    <!-- Example product cards -->
+    <div class="card">
+        <img src="https://via.placeholder.com/200" alt="Kurta">
+        <h3>Elegant Kurta</h3>
+        <p>₹999</p>
+        <button class="btn">Buy Now</button>
+    </div>
+
+    <div class="card">
+        <img src="https://via.placeholder.com/200" alt="Kurta">
+        <h3>Printed Kurta</h3>
+        <p>₹1299</p>
+        <button class="btn">Buy Now</button>
+    </div>
+</div>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const order = {
+        color: document.getElementById("color").value,
+        size: document.getElementById("size").value,
+        quantity: document.getElementById("quantity").value,
+        groupName: document.getElementById("groupName").value,
+        customerName: document.getElementById("customerName").value,
+        address: document.getElementById("address").value
+    };
+
+    fetch("http://localhost:8081/orders", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(order)
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("response").innerText = 
+            "Order Placed! ID: " + data.id;
+    })
+    .catch(error => {
+        document.getElementById("response").innerText = "Error placing order!";
+    });
+});
+</script>
+
+</body>
+</html>
